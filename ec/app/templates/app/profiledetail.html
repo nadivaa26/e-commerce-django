@@ -1,0 +1,67 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %} Profile {% endblock title %}
+
+{% block banner_slider %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h3>Welcome <span class="text-primary">{{ request.user }}</span></h3>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar Menu -->
+    <div class="col-md-3 mb-4">
+      <ul class="list-group">
+        <li class="list-group-item p-0 border-0 mt-2">
+        {% if customer %}
+    <a href="{% url 'profile' %}" class="btn btn-outline-primary w-100">Edit Profile</a>
+{% else %}
+    <span class="text-danger">Profil belum dibuat.</span>
+{% endif %}
+        </li>
+        <li class="list-group-item p-0 border-0 mt-2">
+          <a href="{% url 'address' %}" class="btn btn-outline-primary w-100">Address</a>
+        </li>
+      </ul>
+    </div>
+    <form method="POST" action="">
+  {% csrf_token %}
+ <div class="col-md-9">
+      <div class="card">
+        <div class="card-body">
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">Name:</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="name" value="{{ customer.name }}">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">Locality:</label>
+            <div class="col-sm-9">
+             <input type="text" class="form-control" name="locality" value="{{ customer.locality }}">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">City:</label>
+            <div class="col-sm-9">
+              <input type="text" class="form-control" name="city" value="{{ customer.city }}">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">State:</label>
+            <div class="col-sm-9">
+              <input type="text" class="form-control" name="state" value="{{ customer.state }}">
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-2">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %} Profile Detail {% endblock title %}
+
+{% block banner_slider %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h3>Profile Detail: <span class="text-primary">{{ request.user }}</span></h3>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 mb-4">
+      <ul class="list-group">
+        <li class="list-group-item p-0 border-0">
+         {% if customer %}
+              <li class="list-group-item p-0 border-0 mt-2">
+          <a href="{% url 'profile_edit' %}" class="btn btn-outline-primary w-100">Edit Profile</a>
+        </li>
+{% else %}
+    <span class="text-danger">Profil belum dibuat.</span>
+     </li>
+         <li class="list-group-item p-0 border-0 mt-2">
+          <a href="{% url 'profile_edit' %}" class="btn btn-outline-primary w-100">Buat Profile</a>
+        </li>
+{% endif %}
+      </ul>
+    </div>
+
+    <div class="col-md-9">
+      <div class="card">
+        <div class="card-body">
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">Name:</label>
+            <div class="col-sm-9">
+              <p class="form-control-plaintext">{{ customer.name }}</p>
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">Locality:</label>
+            <div class="col-sm-9">
+              <p class="form-control-plaintext">{{ customer.locality }}</p>
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">City:</label>
+            <div class="col-sm-9">
+              <p class="form-control-plaintext">{{ customer.city }}</p>
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label fw-bold">State:</label>
+            <div class="col-sm-9">
+              <p class="form-control-plaintext">{{ customer.state }}</p>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

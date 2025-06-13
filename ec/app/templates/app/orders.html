@@ -1,0 +1,22 @@
+{% extends 'app/base.html' %}
+{% block title %}My Orders{% endblock %}
+
+{% block main_content %}
+<div class="container mt-4">
+  <h2>My History Orders</h2>
+  {% if orders %}
+    <ul class="list-group">
+      {% for order in orders %}
+        <li class="list-group-item">
+          <strong>Order #{{ order.id }}</strong><br>
+          Date: {{ order.created_at|date:"d M Y H:i" }}<br>
+          Total: Rp{{ order.total_amount }}<br>
+          Status: {{ order.is_paid|yesno:"Paid,Pending" }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You have no orders yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

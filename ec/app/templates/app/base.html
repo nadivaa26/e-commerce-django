@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'app/css/style.css' %}"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <title>{% block title %}Products{% endblock %}</title>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <img src="{% static 'app/images/logo.png' %}" width="150" height="130" alt="Logo"/>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'product' %}">Product</a></li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        {% if user.is_authenticated %}
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Hi, {{ user.username }}</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+            </ul>
+          </li>
+          <li class="nav-item mx-2">
+            <a class="nav-link position-relative" href="{% url 'cart' %}">
+              <i class="bi bi-cart-fill"></i>
+              Cart
+              {% if cart_count %}
+                <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">{{ cart_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+          <li class="nav-item mx-2">
+           <a class="nav-link position-relative" href="{% url 'wishlist' %}">
+              <i class="bi bi-heart-fill"></i>
+              Wishlist
+              {% if wishlist_count %}
+                <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">{{ wishlist_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+                <li>
+                  <a class="nav-link position-relative" href="{% url 'orders' %}">
+                    <i class="bi bi-cart"></i>
+                    My Orders
+                  </a>
+                </li>
+        {% else %}
+          <li class="nav-item mx-2"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+          <li class="nav-item mx-2"><a class="nav-link" href="{% url 'customerregistrasion' %}">Register</a></li>
+        {% endif %}
+      </ul>
+
+      <form class="d-flex ms-3" method="GET" action="{% url 'home' %}">
+        <input class="form-control me-2" name="q" type="search" placeholder="Search">
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+{% block banner_slider %}{% endblock %}
+{% block main_content %}{% endblock %}
+
+<footer class="container-fluid bg-light text-center py-2 mt-5">
+  &copy; 2025 Nadiva Almaghfira
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

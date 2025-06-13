@@ -1,0 +1,36 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block title %}Register{% endblock title %}
+{% block main_content %}
+<div class="container mt-5">
+<section class="vh-100" style="background-color: #f8f9fa;">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="card shadow-2-strong" style="border-radius: 1rem;">
+          <div class="card-body p-5 text-center">
+            <h3 class="mb-4">Register</h3>
+            <form action="" method="post" novalidate class="shadow p-5 bg-white rounded">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small">{{ field.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+
+                <button type="submit" class="btn btn-primary w-100">Register<a href="{% url 'login' %}"></a></button>
+                <div class="text-center mt-3">
+                    <small class="text-muted">Already have an account? 
+                        <a href="{% url 'login' %}">Login here</a>
+                    </small>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block title %}Produk{% endblock title %}
+
+{% block main_content %}
+<div class="container mt-5">
+  <div class="row">
+    {% for product in products %}
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          {% if product.product_image %}
+            <img
+              src="{{ product.product_image.url }}"
+              class="card-img-top"
+              alt="{{ product.title }}"
+            >
+          {% else %}
+            <div class="card-img-top text-center py-5">
+              No Image
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ product.title }}</h5>
+            <p class="card-text">
+              Harga awal: Rp{{ product.selling_price|floatformat:0 }}<br>
+              Harga diskon: Rp{{ product.discounted_price|floatformat:0 }}
+            </p>
+            <a href="{% url 'cart' %}" class="btn btn-primary btn-sm">
+              Add To Cart
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <a href="{% url 'cart' %}" class="btn btn-secondary mt-3">
+    See Cart
+  </a>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %} Wishlist {% endblock title %}
+
+{% block banner_slider %}
+<div class="container mt-5">
+    <h2 class="mb-4">Wishlist Kamu</h2>
+
+    {% if items %}
+        <div class="row">
+            {% for item in items %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ item.product.product_image.url }}" class="card-img-top" alt="{{ item.product.title }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.product.title }}</h5>
+                            <p class="card-text">{{ item.product.description|truncatewords:15 }}</p>
+                            <p><strong>Rp {{ item.product.discounted_price|floatformat:0 }}</strong></p>
+                            <a href="{% url 'productdetail' item.product.id %}" class="btn btn-primary btn-sm">Lihat Produk</a>                            
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Wishlist kamu masih kosong. Yuk tambahkan produk!</p>
+
+        {% for product in all_products %}
+            <form method="post" action="{% url 'add_wishlist' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <button type="submit" class="btn btn-outline-danger mb-2">+ Tambah ke Wishlist</button>
+            </form>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

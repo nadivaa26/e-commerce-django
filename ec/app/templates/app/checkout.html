@@ -1,0 +1,24 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %} Checkout {% endblock title %}
+
+{% block banner_slider %}
+<div class="container mt-5">
+<h2>Checkout</h2>
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <label for="address">Address</label><br>
+        <textarea id="address" name="address" rows="4" cols="50" required></textarea>
+    </div>
+    <h3>Product</h3>
+    <ul>
+    {% for item in items %}
+        <li>{{ item.product.title }} (x{{ item.quantity }}) = Rp{{ item.get_total_price }}</li>
+    {% endfor %}
+    </ul>
+    <p><strong>Count: Rp{{ total }}</strong></p>
+    <button type="submit">Buy Now</button>
+</form>
+{% endblock %}
