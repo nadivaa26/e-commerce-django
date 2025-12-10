@@ -35,7 +35,7 @@
               <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
 <form method="post" action="{% url 'logout' %}">
     {% csrf_token %}
-    <button type="submit">Logout</button>
+                 <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
 </form>
 
             </ul>

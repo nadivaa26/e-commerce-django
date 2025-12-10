@@ -3,11 +3,7 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
-CATEGORY_CHOICES = [
-    ('pashmina', 'Pashmina'),
-    ('segiempat', 'Segi Empat'),
-    ('bergo', 'Bergo'),
-]
+
 
 STATE_CHOICES = [
     ('AC', 'Aceh'),
@@ -30,7 +26,6 @@ class Product(models.Model):
     description = models.TextField()
     composition = models.TextField(default='')
     prodapp = models.TextField(default='')
-    category = models.CharField(choices=CATEGORY_CHOICES, max_length=100)
     product_image = models.ImageField(upload_to='product')
 
     def __str__(self):

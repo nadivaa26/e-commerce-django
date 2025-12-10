@@ -44,42 +44,6 @@
 <div class="container my-5">
   <h1 class="text-center" style="font-family: 'Poppins', serif;">Divaa Collection's Product</h1>
   <div class="row mt-4">
-
-    <!-- Kategori Hijab -->
-    <div class="col-md-4 mb-4">
-      <a href="{% url 'category' 'pashmina' %}">
-        <div class="produk-card text-center">
-          <div class="produk-item">
-            <img src="{% static 'app/images/banner/product/1.jfif' %}" alt="Pashmina">
-          </div>
-          <p class="pashmina">Pashmina</p>
-        </div>
-      </a>
-    </div>
-
-    <div class="col-md-4 mb-4">
-      <a href="{% url 'category' 'segiempat' %}">
-        <div class="produk-card text-center">
-          <div class="produk-item">
-            <img src="{% static 'app/images/banner/product/7.jpg' %}" alt="Segi Empat">
-          </div>
-          <p class="segiempat">Segi Empat</p>
-        </div>
-      </a>
-    </div>
-
-    <div class="col-md-4 mb-4">
-      <a href="{% url 'category' 'bergo' %}">
-        <div class="produk-card text-center">
-          <div class="produk-item">
-            <img src="{% static 'app/images/banner/product/3.jpg' %}" alt="Bergo">
-          </div>
-          <p class="bergo">Bergo</p>
-        </div>
-      </a>
-    </div>
-  </div>
-
   <!-- Daftar Produk -->
   <!-- Daftar Produk -->
 <div class="row row-cols-1 row-cols-md-5 g-4 mb-6 justify-content-center">
@@ -99,17 +63,18 @@
           <p class="harga">Rp {{ product.discounted_price|floatformat:0 }}</p>
 
           <!-- Wishlist Button -->
-          <form action="{% url 'add_wishlist' product.id %}" method="POST" class="d-inline">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-outline-danger">+ Wishlist</button>
-          </form>
+<!-- Wishlist Button -->
+<form action="{% url 'add_wishlist' product.id %}" method="POST" class="d-block mt-3 mb-2">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-outline-danger w-100">+ Wishlist</button>
+</form>
 
+<!-- Add to Cart Button -->
+<form action="{% url 'add_to_cart' product.id %}" method="POST" class="d-block mb-3">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-outline-primary w-100">+ Keranjang</button>
+</form>
 
-          <!-- Add to Cart Button -->
-          <form action="{% url 'add_to_cart' product.id %}" method="POST" class="d-inline">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-outline-primary">+ Keranjang</button>
-          </form>
           
         </div>
       </div>

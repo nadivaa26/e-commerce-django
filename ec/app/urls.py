@@ -13,8 +13,7 @@ urlpatterns = [
     path('product/', views.product, name='product'),
 
     # Category & Product detail
-    path('category/<slug:val>/', views.CategoryView.as_view(), name='category'),
-    path('category-title/<int:pk>/', views.CategoryTitle.as_view(), name='category-title'),
+   
     path('productdetail/<int:pk>/', views.ProductDetail.as_view(), name='productdetail'),
 
     # User profile & address

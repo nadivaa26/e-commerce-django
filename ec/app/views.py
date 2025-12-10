@@ -29,26 +29,7 @@ def product(request):  # <-- Kedua (versi lebih lengkap)
     return render(request, 'app/product.html', {'products': products})
 
 
-class CategoryView(View):
-    def get(self, request, val):
-        products = Product.objects.filter(category=val)
-        titles = products.values('id', 'title')
-        return render(request, "app/category.html", {
-            'product': products,
-            'title': titles,
-        })
 
-class CategoryTitle(View):
-    def get(self, request, pk):
-        product_obj = get_object_or_404(Product, pk=pk)
-        category_val = product_obj.category
-        products = Product.objects.filter(category=category_val)
-        titles = products.values('id', 'title')
-        return render(request, "app/category.html", {
-            'product': products,
-            'title': titles,
-        })
-    
 def product_detail(request, pk):
     product = get_object_or_404(Product, pk=pk)
     return render(request, "app/productdetail.html", {'product': product})
