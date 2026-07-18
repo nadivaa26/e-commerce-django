@@ -1,6 +1,7 @@
 # ec/settings.py
 
 from pathlib import Path
+from decouple import config
 import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -95,4 +96,13 @@ LOGIN_REDIRECT_URL = '/profile/'                  # path folder media
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-EMAIL_BACKEND = "django.core.mail.extends.console.EmailBackEnd"                           
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"                        
+
+# konfigurasi Midtrans
+MIDTRANS_SERVER_KEY = config("MIDTRANS_SERVER_KEY")
+MIDTRANS_CLIENT_KEY = config("MIDTRANS_CLIENT_KEY")
+MIDTRANS_IS_PRODUCTION = config(
+    "MIDTRANS_IS_PRODUCTION",
+    default=False,
+    cast=bool
+)

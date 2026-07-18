@@ -1,9 +1,8 @@
 # models.py
 from django.db import models
 from django.contrib.auth.models import User
-
-
-
+import midtransclient
+from django.conf import settings
 
 STATE_CHOICES = [
     ('AC', 'Aceh'),
@@ -71,7 +70,12 @@ class Order(models.Model):
     address = models.TextField()
     total_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     is_paid = models.BooleanField(default=False)
-
+    payment_token = models.CharField(max_length=255, blank=True, null=True)
+    transaction_id = models.CharField(max_length=255, blank=True, null=True)
+    payment_type = models.CharField(max_length=100, blank=True, null=True)
+    transaction_status = models.CharField(max_length=100, default="paid")
+    
+    
     def __str__(self):
         return f"Order {self.id} by {self.user.username}"
 

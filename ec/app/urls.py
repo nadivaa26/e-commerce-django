@@ -31,6 +31,11 @@ urlpatterns = [
     path('checkout/', views.checkout, name='checkout'),
     path('orders/', views.order_list, name='orders'),
     path('checkout-now/<int:product_id>/', views.checkout_from_product, name='checkout_now'),
+    path(
+    "midtrans/notification/",
+    views.midtrans_notification,
+    name="midtrans_notification",
+    ),
     # Wishlist
    path('wishlist/', views.view_wishlist, name='wishlist'),
    path('add_wishlist/<int:product_id>/', views.add_to_wishlist, name='add_wishlist'),

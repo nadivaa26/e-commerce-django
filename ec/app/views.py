@@ -11,8 +11,17 @@ from .models import Product, Customer, CartItem, Cart, Order, Wishlist
 from .forms import CustomerRegistrasionForm, CustomerProfileForm
 from . forms import LoginForm
 from django.contrib.auth import authenticate, login, logout
+from django.http import JsonResponse
+from django.conf import settings
+from django.views.decorators.csrf import csrf_exempt
+import json
+import midtransclient
+from django.http import HttpResponse
 
-
+snap = midtransclient.Snap(
+    is_production=settings.MIDTRANS_IS_PRODUCTION,
+    server_key=settings.MIDTRANS_SERVER_KEY,
+)
 
 def home(request):
     products = Product.objects.all()
@@ -125,28 +134,100 @@ def remove_from_cart(request, product_id):
 
 @login_required
 def checkout(request):
+    customer = Customer.objects.get(user=request.user)
+
+    default_address = (
+        f"{customer.locality}, "
+        f"{customer.city}, "
+        f"{customer.get_state_display()}"
+    )
+
     cart, _ = Cart.objects.get_or_create(user=request.user)
     items = CartItem.objects.filter(cart=cart)
+
     if not items:
         messages.warning(request, "Keranjang kosong!")
-        return redirect('orders')
+        return redirect("orders")
+
     total = sum(item.get_total_price() for item in items)
-    if request.method == 'POST':
-        address = request.POST.get('address', '')
-        order = Order.objects.create(user=request.user, address=address, total_amount=total, is_paid=True)
+
+    if request.method == "POST":
+        address = request.POST.get("address", default_address)
+
+        order = Order.objects.create(
+            user=request.user,
+            address=address,
+            total_amount=total,
+            is_paid=False
+        )
+
         order.items.set(items)
         order.calculate_total()
-        cart.items.all().delete()  # Clear cart items after order
-        messages.success(request, "Checkout berhasil!")
-        return redirect('home')
 
-    return render(request, 'app/checkout.html', {'items': items, 'total': total})
+        transaction = {
+            "transaction_details": {
+                "order_id": str(order.id),
+                "gross_amount": int(order.total_amount),
+            },
+            "customer_details": {
+                "first_name": customer.name,
+                "email": request.user.email,
+            },
+             "callbacks": {
+            "finish": "http://127.0.0.1:8000/orders/" 
+    }
+        }
+
+        snap_response = snap.create_transaction(transaction)
+
+        return render(request, "app/checkout.html", {
+            "items": items,
+            "total": total,
+            "customer": customer,
+            "client_key": settings.MIDTRANS_CLIENT_KEY,
+            "snap_token": snap_response["token"],
+        })
+
+    return render(request, "app/checkout.html", {
+        "items": items,
+        "total": total,
+        "customer": customer,
+        "client_key": settings.MIDTRANS_CLIENT_KEY,
+    })
+@csrf_exempt
+def midtrans_notification(request):
+    if request.method == "POST":
+        notification_data = json.loads(request.body)
+        order_id = notification_data.get("order_id")
+        transaction_status = notification_data.get("transaction_status")
+        payment_type = notification_data.get("payment_type")
+        transaction_id = notification_data.get("transaction_id")
+
+        try:
+            order = Order.objects.get(id=order_id)
+            order.transaction_status = transaction_status
+            order.payment_type = payment_type
+            order.transaction_id = transaction_id
+            order.is_paid = transaction_status == "settlement"
+            order.save()
+            return JsonResponse({"status": "success"}, status=200)
+        except Order.DoesNotExist:
+            return JsonResponse({"status": "error", "message": "Order not found"}, status=404)
+
+    return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
 def checkout_from_product(request, product_id):
+    customer = Customer.objects.get(user=request.user)
+    
+    default_address = (
+        f"{customer.locality}, "
+        f"{customer.city}, "
+        f"{customer.get_state_display()}"
+    )
     product = get_object_or_404(Product, id=product_id)
     total = product.discounted_price  # Atau sesuai logika harga total
 
     if request.method == "POST":
-        address = request.POST.get("address", "")
+        address = request.POST.get("address", default_address)
         order = Order.objects.create(
             user=request.user,
             address=address,
@@ -159,7 +240,8 @@ def checkout_from_product(request, product_id):
 
     return render(request, 'app/checkout.html', {
         'single_product': product,
-        'total': total
+        'total': total,
+        'customer': customer,
     })
 @login_required
 def profile_edit(request):
@@ -199,4 +281,3 @@ def view_wishlist(request):
 def order_list(request):
     orders = Order.objects.filter(user=request.user).order_by('-created_at')
     return render(request, 'app/orders.html', {'orders': orders})
-

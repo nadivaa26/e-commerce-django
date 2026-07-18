@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="hh=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'app/css/style.css' %}"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
@@ -12,10 +12,10 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
   <div class="container-fluid">
     <a class="navbar-brand" href="{% url 'home' %}">
-      <img src="{% static 'app/images/logo.png' %}" width="150" height="130" alt="Logo"/>
+      <img src="{% static 'app/images/logo.png' %}" width="80" height="60" alt="Logo"/>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
       <span class="navbar-toggler-icon"></span>
@@ -27,16 +27,20 @@
         <li class="nav-item"><a class="nav-link" href="{% url 'product' %}">Product</a></li>
       </ul>
 
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav ms-auto ms-4">
         {% if user.is_authenticated %}
-          <li class="nav-item dropdown mx-2">
+          <li class="nav-item mx-2">
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Hi, {{ user.username }}</a>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
-<form method="post" action="{% url 'logout' %}">
-    {% csrf_token %}
-                 <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
-</form>
+              <li>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="dropdown-item">
+                        Logout
+                    </button>
+                </form>
+              </li>
 
             </ul>
           </li>
@@ -71,8 +75,8 @@
       </ul>
 
       <form class="d-flex ms-3" method="GET" action="{% url 'home' %}">
-        <input class="form-control me-2" name="q" type="search" placeholder="Search">
-        <button class="btn btn-outline-secondary" type="submit">Search</button>
+        <input class="form-control me-2" name="q" type="search" placeholder="Search Product...">
+        <button class="btn btn-outline-secondary" type="submit"> Search </button>
       </form>
     </div>
   </div>

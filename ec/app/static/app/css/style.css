@@ -1,37 +1,112 @@
- .produk-item {
-      width: 100%;
-      height: 300px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #f9f9f9;
-      border-radius: 10px;
-      overflow: hidden;
+    .produk-item{
+        height:320px;
+        background:#fafafa;
+        border-radius:16px;
     }
 
-    .produk-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    .produk-item img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        transition:.4s;
     }
 
+    .produk-card:hover img{
+        transform:scale(1.05);
+    }
     .produk-nama {
       margin-top: 10px;
       font-weight: 600;
       font-size: 1.1rem;
       text-align: center;
     }
+    .produk-title{
+        font-size:18px;
+        font-weight:600;
+        margin-top:15px;
+        color:#222;
+    }
+   .harga{
+    color:#d35400;
+    font-weight:700;
+    font-size:18px;
+}
+    .produk-card{
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid #eee;
+      transition:.35s;
+      padding:18px;
+  }
 
-    .produk-card {
-      background-color: #fff;
-      background-image: linear-gradient(#fff7ef, #fff);
-      border: 1px solid #efe8e1;
-      padding: 20px;
-      border-radius: 12px;
-      transition: 0.3s ease;
+    .produk-card:hover{
+        transform:translateY(-8px);
+        box-shadow:0 18px 40px rgba(0,0,0,.10);
+    }
+    .hero{
+    min-height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+    .navbar{
+        background:#ffffff !important;
+        box-shadow:0 2px 15px rgba(0,0,0,.05);
+        padding:15px 0;
     }
 
-    .produk-card:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    .navbar-brand img{
+        height:60px;
+        width:auto;
     }
+
+    .nav-link{
+        color:#222 !important;
+        font-weight:500;
+        margin:0 10px;
+        transition:.3s;
+    }
+
+  .nav-link:hover{
+        color:#C89B6D !important;
+    }
+
+  .dropdown-menu{
+        border:none;
+        box-shadow:0 10px 25px rgba(0,0,0,.08);
+        border-radius:12px;
+    }
+  .form-control{
+      border-radius:30px;
+      border:1px solid #ddd;
+  }
+
+  .form-control:focus{
+        box-shadow:none;
+        border-color:#C89B6D;
+    }
+
+  .btn-outline-secondary{
+          border-radius:30px;
+      }
+  .btn-outline-primary{
+          border-color:#111;
+          color:#111;
+          border-radius:10px;
+      }
+
+    .btn-outline-primary:hover{
+          background:#111;
+          color:white;
+      }
+
+      .btn-outline-danger{
+          border-radius:10px;
+      }
+      footer{
+          background:#fafafa;
+          border-top:1px solid #eee;
+          padding:25px;
+          color:#777;
+      }
